@@ -74,4 +74,31 @@ Exit the parted tool finally.
 Now `userdata` resizing is done. After reboot to android you will get into a emergency mode, you will have to wipe the data to boot into android with resized `userdata` partition.
 # Installation
 ## Flash images
+Get into fastboot mode.
+
+First erase `dtbo_b`:
+```
+fastboot erase dtbo_b
+```
+
+Then flash esp and rootfs partition:
+```
+fastboot flash esp `Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-esp.img`
+fastboot flash linux `Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-rootfs.img`
+```
+
+Flash boe kernel image if you have `BOE` panel:
+```
+fastboot flash boot_b armbian-kernel-boe.img
+```
+
+Flash boe kernel image if you have `CSOT` panel:
+```
+fastboot flash boot_b armbian-kernel-csot.img
+```
+
+Set B slot active to boot linux:
+```
+fastboot set_active b
+```
 # Post-installation
