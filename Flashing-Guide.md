@@ -2,11 +2,11 @@
 ## Check which panel you are using
 You have to check kernel cmdline of your device.
 
-You can see it from adb root shell or recovery shell by command `cat /proc/cmdline`
+You can see it from adb root shell or recovery shell by command `cat /proc/cmdline`.
 
 `msm_drm.dsi_display0=qcom,mdss_dsi_k81_42_02_0a_dual_cphy_video` is CSOT panel.
 
-`msm_drm.dsi_display0=qcom,mdss_dsi_k81_35_02_0b_dual_cphy_video` is BOE panel
+`msm_drm.dsi_display0=qcom,mdss_dsi_k81_35_02_0b_dual_cphy_video` is BOE panel.
 ## Partition the UFS
 This procedure will wipe all your Android data!!!
 
