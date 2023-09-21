@@ -43,6 +43,7 @@ Number  Start    End      Size     File system   Name       Flags
 .........
 22      2048MB   122GB    120GB    ext4          userdata
 ```
+
 # Installation
 ## Flash images
 # Post-installation
