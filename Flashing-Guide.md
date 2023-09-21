@@ -102,3 +102,19 @@ Set B slot active to boot linux:
 fastboot set_active b
 ```
 # Post-installation
+## First login
+After booting into armbian, you can ssh into the system from usb gadget network:
+```
+ssh root@172.16.41.1
+```
+
+Default user and password is `root/1234`, you will set new user and password at first login.
+
+## LightDM autologin
+Create file `/etc/lightdm/lightdm.conf.d/12-autologin.conf` with the following lines:
+```
+[Seat:*]
+autologin-user=your_username
+user-session=gnome-wayland
+```
+`your_username` is the name of user you created.
