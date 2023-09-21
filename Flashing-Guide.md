@@ -83,8 +83,8 @@ fastboot erase dtbo_b
 
 Then flash esp and rootfs partition:
 ```
-fastboot flash esp `Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-esp.img`
-fastboot flash linux `Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-rootfs.img`
+fastboot flash esp Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-esp.img
+fastboot flash linux Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-rootfs.img
 ```
 
 Flash boe kernel image if you have `BOE` panel:
