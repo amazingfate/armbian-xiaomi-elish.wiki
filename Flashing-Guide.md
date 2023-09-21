@@ -44,6 +44,31 @@ Number  Start    End      Size     File system   Name       Flags
 22      2048MB   122GB    120GB    ext4          userdata
 ```
 
+Now let’s continue partitioning:
+
+Here the size of `userdata` can be decided by yourself. In this guide we take 30G as the example.
+```
+(parted) resizepart 22
+# 22 is the partition number for userdata
+End? [122GB]? 32GB
+```
+32GB is the End value for the new userdata partition.
+
+Since the starting point for userdata is 2048MB = 2GB, the new size would be 32G - 2G = 30G.
+
+Then create the windows and esp partitions:
+```
+# esp partition for booting
+(parted) mkpart esp fat32 32GB 32.5GB
+# set the esp partition as `EFI system partition type`
+(parted) set 23 esp on
+```
+
+```
+# partition for installing Linux
+(parted) mkpart win ntfs 32.5GB 100%
+```
+
 # Installation
 ## Flash images
 # Post-installation
