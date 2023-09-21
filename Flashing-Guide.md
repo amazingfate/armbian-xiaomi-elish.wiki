@@ -1,6 +1,48 @@
 # Pre-installation
 ## Check which panel you are using
+You have to check kernel cmdline of your device.
+
+You can see it from adb root shell or recovery shell by command `cat /proc/cmdline`
+
+`msm_drm.dsi_display0=qcom,mdss_dsi_k81_42_02_0a_dual_cphy_video` is CSOT panel.
+
+`msm_drm.dsi_display0=qcom,mdss_dsi_k81_35_02_0b_dual_cphy_video` is BOE panel
 ## Partition the UFS
+This procedure will wipe all your Android data!!!
+
+We are going to resize `userdata` partition of android and create two partitions for our armbian installation.
+
+You need to boot into a recovery, I recommend [Orange Fox Recovery Project](https://github.com/ymdzq/OFRP-device_xiaomi_elish/releases). You will also need [parted](https://renegade-project.tech/tools/parted.7z).
+
+You need to decompress the 7z archive to get the files, like parted.7z -> parted.
+
+Then push the tools to your device and enter ADB shell:
+```
+adb push parted /cache/
+adb shell "chmod 755 /cache/parted /cache/gdisk"
+adb shell
+```
+
+After entering ADB shell:
+```
+cd /cache
+./parted /dev/block/sda
+```
+
+Print the current partition table:
+```
+(parted) print
+```
+
+Then you will see your current partition table with userdata being the last partition.
+
+Below is an example of output:
+```
+.........
+Number  Start    End      Size     File system   Name       Flags
+.........
+22      2048MB   122GB    120GB    ext4          userdata
+```
 # Installation
 ## Flash images
 # Post-installation
