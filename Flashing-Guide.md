@@ -105,7 +105,7 @@ fastboot set_active b
 ## First login
 After booting into armbian, you can ssh into the system from usb gadget network:
 ```
-ssh root@172.16.41.1
+ssh root@172.16.42.1
 ```
 
 Default user and password is `root/1234`, you will set new user and password at first login.
