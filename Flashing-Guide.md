@@ -83,17 +83,17 @@ fastboot erase dtbo_b
 
 Then flash rootfs partition:
 ```
-fastboot flash linux Armbian_23.08.0-trunk_Xiaomi-elish_jammy_sm8250_6.4.0-rc2_gnome_desktop-rootfs.img
+fastboot flash linux Armbian_23.11.0-trunk_Xiaomi-elish_jammy_sm8250_6.5.9_gnome_desktop.rootfs.img
 ```
 
 Flash boe kernel image if you have `BOE` panel:
 ```
-fastboot flash boot_b armbian-kernel-boe.img
+fastboot flash boot_b Armbian_23.11.0-trunk_Xiaomi-elish_jammy_sm8250_6.5.9_gnome_desktop.boot_sm8250-xiaomi-elish-boe.img
 ```
 
 Flash boe kernel image if you have `CSOT` panel:
 ```
-fastboot flash boot_b armbian-kernel-csot.img
+fastboot flash boot_b Armbian_23.11.0-trunk_Xiaomi-elish_jammy_sm8250_6.5.9_gnome_desktop.boot_sm8250-xiaomi-elish-csot.img
 ```
 
 Set B slot active to boot linux:
@@ -108,12 +108,3 @@ ssh root@172.16.42.1
 ```
 
 Default user and password is `root/1234`, you will set new user and password at first login.
-
-## LightDM autologin
-Create file `/etc/lightdm/lightdm.conf.d/12-autologin.conf` with the following lines:
-```
-[Seat:*]
-autologin-user=your_username
-user-session=gnome-wayland
-```
-`your_username` is the name of user you created.
