@@ -73,6 +73,8 @@ Exit the parted tool finally.
 
 Now `userdata` resizing is done. After reboot to android you will get into a emergency mode, you will have to wipe the data to boot into android with resized `userdata` partition.
 # Installation
+## Download images
+https://github.com/amazingfate/armbian-xiaomi-elish/releases/latest
 ## Flash images
 Get into fastboot mode.
 
