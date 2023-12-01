@@ -104,9 +104,23 @@ fastboot set_active b
 ```
 # Post-installation
 ## First login
-After booting into armbian, you can ssh into the system from usb gadget network:
+After booting into armbian, you have to connect typec port to the usb port of a computer and ssh into the system from usb gadget network:
 ```
 ssh root@172.16.42.1
 ```
 
 Default user and password is `root/1234`, you will set new user and password at first login.
+
+## Toggle USB role
+USB role of typec port is device mode by default for usb gadget network. If you want to connect devices like keyboard to typec port, you have to toggle the role manually to host mode, run the following commands under root:
+```
+systemctl stop usbgadget-rndis.service
+echo host > /sys/kernel/debug/usb/a600000.usb/mode
+```
+Then you can see two new bus from command `lsusb -t`:
+```
+/:  Bus 04.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 03.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
+```
