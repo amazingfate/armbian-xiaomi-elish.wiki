@@ -124,3 +124,18 @@ Then you can see two new bus from command `lsusb -t`:
 /:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
 /:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
 ```
+
+## Chromium hardware accelerated video decoding
+On ubuntu jammy a special build of chromium is necessary: https://launchpad.net/~liujianfeng1994/+archive/ubuntu/chromium.
+
+All the changes to chromium is submitted to chromium v121 so be patient to wait it packaged for debian.
+
+You also need a udev rule to create devices chromium uses:
+
+Create a file `/etc/udev/rules.d/90-chromium-video.rules` with the following contents:
+```
+SUBSYSTEM=="video4linux", ATTR{name}=="qcom-venus-decoder", SYMLINK+="video-dec%n"
+SUBSYSTEM=="video4linux", ATTR{name}=="qcom-venus-encoder", SYMLINK+="video-enc%n"
+```
+
+Open chromium and see `Video Acceleration Information` in page `chrome://gpu`, you should see h264, vp8, vp9 and hevc are supported.
