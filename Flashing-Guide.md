@@ -75,6 +75,7 @@ Now `userdata` resizing is done. After reboot to android you will get into a eme
 # Installation
 ## Download images
 https://github.com/amazingfate/armbian-xiaomi-elish/releases/latest
+
 Or armbian official: https://github.com/armbian/os/releases
 ## Flash images
 Get into fastboot mode.
