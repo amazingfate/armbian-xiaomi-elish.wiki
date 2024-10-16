@@ -19,7 +19,7 @@ You need to decompress the 7z archive to get the files, like parted.7z -> parted
 Then push the tools to your device and enter ADB shell:
 ```
 adb push parted /cache/
-adb shell "chmod 755 /cache/parted /cache/gdisk"
+adb shell "chmod 755 /cache/parted"
 adb shell
 ```
 
