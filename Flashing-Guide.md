@@ -113,6 +113,31 @@ ssh root@172.16.42.1
 
 Default user and password is `root/1234`, you will set new user and password at first login.
 
+## Check your A/B slot
+We have flashed armbian's kernel to boot_b, and set the default slot to b to boot armbian by default.
+
+But the slot may change when android os has done a system update. If you have armbian kernel flashed to boot_a, you also have to update `/boot/armbianEnv.txt` with:
+```
+abl_boot_partition_label=boot_a
+```
+And check output of `cat /proc/cmdline`, if something like `slot_suffix=_b` is wrong, you have to run this command to set correct slot in kernel args.
+```
+sudo dpkg-reconfigure linux-image-current-sm8250
+```
+If everything is correct, you should see output like this:
+```
+Current slot: _b
+SLOT _a:
+        Active      : 0
+        Successful  : 1
+        Bootable    : 1
+SLOT _b:
+        Active      : 1
+        Successful  : 1
+        Bootable    : 1
+```
+slot b is where armbian's kernel is flashed, and `Active`, `Successful` and `Bootable` are all 1.
+
 ## Toggle USB role
 USB role of typec port is device mode by default for usb gadget network. If you want to connect devices like keyboard to typec port, you have to toggle the role manually to host mode, run the following commands under root:
 ```
