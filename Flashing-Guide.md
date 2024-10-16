@@ -124,7 +124,7 @@ And check output of `cat /proc/cmdline`, if something like `slot_suffix=_b` is w
 ```
 sudo dpkg-reconfigure linux-image-current-sm8250
 ```
-If everything is correct, you should see output like this:
+If everything is correct, you should see output from `sudo qbootctl` like this:
 ```
 Current slot: _b
 SLOT _a:
