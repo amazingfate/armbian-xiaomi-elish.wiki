@@ -95,7 +95,7 @@ Flash boe kernel image if you have `BOE` panel:
 fastboot flash boot_b Armbian_23.11.0-trunk_Xiaomi-elish_jammy_sm8250_6.5.9_gnome_desktop.boot_sm8250-xiaomi-elish-boe.img
 ```
 
-Flash boe kernel image if you have `CSOT` panel:
+Flash csot kernel image if you have `CSOT` panel:
 ```
 fastboot flash boot_b Armbian_23.11.0-trunk_Xiaomi-elish_jammy_sm8250_6.5.9_gnome_desktop.boot_sm8250-xiaomi-elish-csot.img
 ```
