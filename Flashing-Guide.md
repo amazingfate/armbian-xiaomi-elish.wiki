@@ -14,6 +14,8 @@ We are going to resize `userdata` partition of android and create two partitions
 
 You need to boot into a recovery, I recommend [Orange Fox Recovery Project](https://github.com/ymdzq/OFRP-device_xiaomi_elish/releases). You will also need [parted](https://renegade-project.tech/tools/parted.7z).
 
+Latest armbian also provides a recovery image (with file name like `Armbian_25.2.2_Xiaomi-elish_noble_current_6.12.13_gnome_desktop.boot_recovery.img)`) with partition command in its initramfs, which is another choice. You can ssh via usb gadget network with account `root/1234`.
+
 You need to decompress the 7z archive to get the files, like parted.7z -> parted.
 
 Then push the tools to your device and enter ADB shell:
