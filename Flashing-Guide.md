@@ -1,0 +1,1 @@
+This is the guide for armbian with uboot firmware, if you want the guide of previous version for armbian with kernel flashed to boot parititon, come to https://github.com/amazingfate/armbian-xiaomi-elish/wiki/Flashing-Guide-for-kernel-flashed-to-boot-partition.
