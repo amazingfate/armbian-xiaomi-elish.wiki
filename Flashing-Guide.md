@@ -126,11 +126,11 @@ Notes:
 
 ### First login
 
-Connect the USB-C port to a computer. The USB gadget network provides:
+The image supports GUI first login. After the first boot, you can complete the initial setup directly on the tablet's touchscreen: follow the on-screen wizard to create your user and set the password.
 
-```sh
+If you prefer to initialize over SSH, connect the USB-C port to a computer. The USB gadget network provides:
+
 ssh root@172.16.42.1
-```
 
 The default user and password are `root`/`1234`; you will create a new user and set a new password at first login.
 
