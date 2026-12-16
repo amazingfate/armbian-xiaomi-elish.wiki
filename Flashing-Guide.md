@@ -199,6 +199,12 @@ The `armbian-elish-recovery` package installed by the image build provides the r
 
 Use the distribution's Chromium package. No manual udev rules and no old Ubuntu jammy/noble Chromium PPA are needed.
 
+New Chromium defaults to VAAPI decoding. Add the flag below to switch to the V4L2 decoder:
+
+```sh
+chromium --enable-features=PreferV4L2VideoAcceleration
+```
+
 Open `chrome://gpu` and check **Video Acceleration Information**: h264, vp8, vp9 and hevc should be listed as supported.
 
 ## Notes
